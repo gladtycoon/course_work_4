@@ -1,0 +1,20 @@
+{% extends 'mail_service/base.html' %}
+
+{% block content %}
+<h2>Рассылка #{{ mailing.id }}</h2>
+<p><strong>Тема:</strong> {{ mailing.message.subject }}</p>
+<p><strong>Текст:</strong> {{ mailing.message.body }}</p>
+<p><strong>Статус:</strong> {{ mailing.get_status_display }}</p>
+<p><strong>Начало:</strong> {{ mailing.start_time }}</p>
+<p><strong>Окончание:</strong> {{ mailing.end_time }}</p>
+<p><strong>Получатели:</strong></p>
+<ul>
+    {% for client in mailing.recipients.all %}
+        <li>{{ client.email }} ({{ client.full_name }})</li>
+    {% empty %}
+        <li>Нет получателей</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'mail_service:mailing_list' %}" class="btn btn-secondary">Назад</a>
+<a href="{% url 'mail_service:send_mailing' mailing.pk %}" class="btn btn-success">Отправить</a>
+{% endblock %}

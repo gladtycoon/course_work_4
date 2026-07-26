@@ -1,0 +1,11 @@
+{% extends 'mail_service/base.html' %}
+
+{% block content %}
+<h2>{% if form.instance.pk %}Редактировать{% else %}Создать{% endif %} сообщение</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{% url 'mail_service:message_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'mail_service/base.html' %}
+
+{% block content %}
+<h2>Вход</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Войти</button>
+    <a href="{% url 'users:register' %}" class="btn btn-secondary">Нет аккаунта?</a>
+</form>
+{% endblock %}

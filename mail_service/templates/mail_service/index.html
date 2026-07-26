@@ -1,0 +1,42 @@
+{% extends 'mail_service/base.html' %}
+
+{% block content %}
+<h1>Статистика рассылок</h1>
+<div class="row">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Всего рассылок</h5>
+                <p class="display-4">{{ total_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Активных рассылок</h5>
+                <p class="display-4">{{ active_mailings }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5>Уникальных получателей</h5>
+                <p class="display-4">{{ unique_clients }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mt-4">
+    <div class="col-md-4">
+        <a href="{% url 'mail_service:client_list' %}" class="btn btn-secondary w-100">Клиенты</a>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'mail_service:message_list' %}" class="btn btn-secondary w-100">Сообщения</a>
+    </div>
+    <div class="col-md-4">
+        <a href="{% url 'mail_service:mailing_list' %}" class="btn btn-secondary w-100">Рассылки</a>
+    </div>
+</div>
+{% endblock %}

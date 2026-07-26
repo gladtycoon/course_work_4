@@ -1,0 +1,11 @@
+{% extends 'mail_service/base.html' %}
+
+{% block content %}
+<h2>Удалить клиента?</h2>
+<p>Вы уверены, что хотите удалить "{{ client.email }}"?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a href="{% url 'mail_service:client_list' %}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
